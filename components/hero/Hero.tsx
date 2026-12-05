@@ -9,7 +9,6 @@ export default function Hero() {
         <div className="flex items-center justify-between pt-8 md:pt-5">
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-white/40" />
-
             <span className="eyebrow">Bengaluru / India</span>
           </div>
 
@@ -44,12 +43,16 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Reserved visual area */}
+            {/* Visual */}
             <div className="relative z-0 mt-0 flex w-full justify-start md:-mt-[clamp(0px,2vh,100px)] md:justify-end">
               <div className="relative aspect-[9/7] w-full max-w-[760px] overflow-hidden border border-white/10">
                 <img
                   src="/images/profile/charan-profile.webp"
                   alt="Charan M."
+                  width="760"
+                  height="593"
+                  decoding="async"
+                  fetchPriority="high"
                   className="h-full w-full object-contain object-center"
                 />
               </div>
