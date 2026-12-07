@@ -11,7 +11,6 @@ export default function Credentials() {
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog || !selected) return;
-    setClosing(false);
     if (!dialog.open) dialog.showModal();
   }, [selected]);
 
