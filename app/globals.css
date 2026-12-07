@@ -1497,3 +1497,19 @@ section[id] {
 
   mask-composite: intersect;
 }
+
+
+/* =========================================================
+   EDUCATION — PORTRAIT TABLET CARD FLOW
+   Keep the two-column bento layout in landscape and desktop.
+   ========================================================= */
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  #education .education-bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #education .education-bento > article {
+    grid-column: 1 / -1;
+  }
+}
