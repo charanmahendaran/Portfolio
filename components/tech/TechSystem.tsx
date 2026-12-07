@@ -59,22 +59,22 @@ export default function TechSystem() {
             {categories.map((category) => (
               <div
                 key={category.number}
-                className="grid grid-cols-[64px_180px_1fr] items-start gap-5 border-b border-white/10 py-5 md:grid-cols-[80px_220px_1fr] md:gap-6 md:py-6"
+                className="grid grid-cols-[32px_minmax(0,0.72fr)_minmax(0,1.5fr)] items-start gap-x-3 gap-y-2 border-b border-white/10 py-5 sm:grid-cols-[48px_minmax(0,0.8fr)_minmax(0,1.6fr)] sm:gap-4 md:grid-cols-[80px_220px_minmax(0,1fr)] md:gap-6 md:py-6"
               >
                 {/* Number */}
                 <span className="eyebrow text-white/35">{category.number}</span>
 
                 {/* Category */}
-                <span className="text-[15px] font-medium tracking-[-0.02em] text-white/80 md:text-base">
+                <span className="min-w-0 break-words text-[13px] font-medium leading-5 tracking-[-0.02em] text-white/80 sm:text-[15px] md:text-base">
                   {category.name}
                 </span>
 
                 {/* Technologies */}
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4 md:gap-x-5">
                   {category.technologies.map((technology) => (
                     <span
                       key={technology}
-                      className="text-sm tracking-[-0.01em] text-white/50 transition-colors duration-300 hover:text-white md:text-base"
+                      className="break-words text-[13px] leading-5 tracking-[-0.01em] text-white/50 transition-colors duration-300 hover:text-white sm:text-sm md:text-base"
                     >
                       {technology}
                     </span>
