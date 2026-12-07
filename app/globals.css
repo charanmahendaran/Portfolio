@@ -1525,3 +1525,302 @@ section[id] {
   min-width: 44px;
   min-height: 44px;
 }
+
+/* =========================================================
+   RESPONSIVE SPACING REFINEMENT — PHONE + PORTRAIT TABLET
+   Preserve the landing hero and Statement spacing on phones.
+   Keep desktop and tablet-landscape layouts unchanged.
+   ========================================================= */
+
+/* Phone portrait: tighten section rhythm without compressing content. */
+@media (max-width: 639px) {
+  #stack,
+  #work,
+  #experience,
+  #education,
+  #credentials,
+  #about {
+    padding-block: clamp(56px, 13vw, 72px) !important;
+  }
+
+  /* STACK */
+  #stack .container-main > div:nth-child(2) {
+    margin-top: 54px !important;
+  }
+
+  #stack .container-main > div:nth-child(3) {
+    margin-top: 68px !important;
+    padding-bottom: 36px !important;
+  }
+
+  /* SELECTED WORK */
+  #work .container-main > div:first-child h2 {
+    margin-top: 34px !important;
+  }
+
+  #work .container-main > div:nth-child(2) {
+    margin-top: 58px !important;
+  }
+
+  #work .container-main > div:nth-child(2) > article {
+    padding-block: 34px !important;
+  }
+
+  #work .container-main > div:nth-child(2) article > div {
+    gap: 20px !important;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    min-height: auto !important;
+  }
+
+  #experience h2 {
+    margin-top: 34px !important;
+  }
+
+  #experience .container-main > div.relative {
+    margin-top: 44px !important;
+  }
+
+  #experience .container-main > div.relative > article {
+    gap: 20px !important;
+    padding-block: 38px !important;
+  }
+
+  #experience .container-main > div.relative > article > div:nth-child(3) > p,
+  #experience .container-main > div.relative > article > div:nth-child(3) > ul {
+    margin-top: 20px !important;
+  }
+
+  #experience .container-main > div.relative > article > div:nth-child(3) > ul {
+    row-gap: 9px !important;
+  }
+
+  /* EDUCATION */
+  #education .container-main > div:first-child h2 {
+    margin-top: 34px !important;
+  }
+
+  #education .education-bento {
+    margin-top: 54px !important;
+    gap: 12px !important;
+  }
+
+  #education .education-bento > article {
+    padding: 20px !important;
+  }
+
+  #education .education-bento > article > div:nth-child(2) {
+    margin-top: 22px !important;
+  }
+
+  #education .education-bento > article > div:nth-child(3) {
+    margin-top: 30px !important;
+  }
+
+  /* CREDENTIALS */
+  #credentials .container-main > div:first-child h2 {
+    margin-top: 34px !important;
+  }
+
+  #credentials .container-main > div:nth-child(2) {
+    margin-top: 54px !important;
+  }
+
+  #credentials .container-main > div:nth-child(2) > article {
+    padding-block: 24px !important;
+  }
+
+  #credentials .container-main > div:nth-child(2) > article > a > div,
+  #credentials .container-main > div:nth-child(2) > article > div {
+    gap: 16px !important;
+  }
+
+  /* ABOUT */
+  #about {
+    min-height: auto !important;
+  }
+
+  #about > .container-main {
+    min-height: 0 !important;
+  }
+
+  #about .container-main > div.flex.flex-1 {
+    flex: none !important;
+    padding-top: 42px !important;
+  }
+
+  #about .container-main > div.flex.flex-1 > div.grid {
+    gap: 34px !important;
+  }
+
+  #about .about-copy > div {
+    margin-top: 24px !important;
+    row-gap: 16px !important;
+  }
+}
+
+/* Tablet portrait: reduce oversized section and content spacing. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  #stack,
+  #work,
+  #experience,
+  #education,
+  #credentials,
+  #about {
+    padding-block: clamp(68px, 8vw, 88px) !important;
+  }
+
+  #stack .container-main > div:nth-child(2) {
+    margin-top: 76px !important;
+  }
+
+  #stack .container-main > div:nth-child(3) {
+    margin-top: 104px !important;
+    padding-bottom: 54px !important;
+  }
+
+  #work .container-main > div:first-child h2,
+  #experience h2,
+  #education .container-main > div:first-child h2,
+  #credentials .container-main > div:first-child h2 {
+    margin-top: 44px !important;
+  }
+
+  #work .container-main > div:nth-child(2) {
+    margin-top: 76px !important;
+  }
+
+  #work .container-main > div:nth-child(2) > article {
+    padding-block: 46px !important;
+  }
+
+  #experience {
+    min-height: auto !important;
+  }
+
+  #experience .container-main > div.relative {
+    margin-top: 64px !important;
+  }
+
+  #experience .container-main > div.relative > article {
+    gap: 28px !important;
+    padding-block: 46px !important;
+  }
+
+  #experience .container-main > div.relative > article > div:nth-child(3) > p,
+  #experience .container-main > div.relative > article > div:nth-child(3) > ul {
+    margin-top: 24px !important;
+  }
+
+  #education .education-bento {
+    margin-top: 68px !important;
+    gap: 14px !important;
+  }
+
+  #education .education-bento > article {
+    padding: 26px !important;
+  }
+
+  #education .education-bento > article > div:nth-child(3) {
+    margin-top: 34px !important;
+  }
+
+  #credentials .container-main > div:nth-child(2) {
+    margin-top: 72px !important;
+  }
+
+  #credentials .container-main > div:nth-child(2) > article {
+    padding-block: 30px !important;
+  }
+
+  #about {
+    min-height: auto !important;
+  }
+
+  #about > .container-main {
+    min-height: 0 !important;
+  }
+
+  #about .container-main > div.flex.flex-1 {
+    flex: none !important;
+    padding-top: 54px !important;
+  }
+
+  #about .container-main > div.flex.flex-1 > div.grid {
+    gap: 40px !important;
+  }
+}
+
+/* Tablet portrait hero: place identity above a centered, fully visible image. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  #top .container-main > .flex.flex-1 {
+    padding-top: 28px !important;
+    padding-bottom: 30px !important;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid > div:first-child {
+    padding-top: 22px !important;
+  }
+
+  #top .hero-image-fade {
+    width: 100%;
+    max-width: 560px !important;
+    margin-inline: auto;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid > div:last-child {
+    justify-content: center !important;
+  }
+}
+
+/* Landscape phone: keep the full name and image side by side. */
+@media (max-width: 767px) and (orientation: landscape) {
+  #top .container-main > .flex.flex-1 {
+    align-items: center !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid > div:first-child {
+    padding-top: 0 !important;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid > div:first-child > p:first-child {
+    margin-bottom: 14px !important;
+    font-size: 8px !important;
+  }
+
+  #top h1.display-xl {
+    font-size: clamp(3.25rem, 8vw, 4.75rem) !important;
+    line-height: 0.8 !important;
+    white-space: nowrap;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid > div:first-child > div {
+    margin-top: 16px !important;
+  }
+
+  #top .hero-image-fade {
+    width: 100%;
+    max-width: none !important;
+  }
+
+  #top .container-main > .flex.flex-1 > .grid > div:last-child {
+    justify-content: flex-end !important;
+  }
+}
+
