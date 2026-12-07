@@ -449,12 +449,15 @@ export default function Intro({ onComplete }: IntroProps) {
 
     /*
      * ------------------------------------------------------------
-     * 6. CHARAN ENTERS 0.5s EARLIER
+     * 6–9. IDENTITY ANIMATION
+     * Phone and desktop: full CHARAN / M. / MAHENDARAN sequence.
+     * Tablets never reach this function because their Intro is skipped.
      * ------------------------------------------------------------
      */
 
     const nameStartTime = Math.max(0, ZERO_ZOOM_DURATION - 0.5);
 
+    // 6. CHARAN enters
     timeline.to(
       charanLetters,
       {
@@ -473,12 +476,7 @@ export default function Intro({ onComplete }: IntroProps) {
       nameStartTime,
     );
 
-    /*
-     * ------------------------------------------------------------
-     * 7. M.
-     * ------------------------------------------------------------
-     */
-
+    // 7. M.
     timeline.to(
       secondLine,
       {
@@ -498,12 +496,7 @@ export default function Intro({ onComplete }: IntroProps) {
       "<",
     );
 
-    /*
-     * ------------------------------------------------------------
-     * 8. M. -> MAHENDARAN
-     * ------------------------------------------------------------
-     */
-
+    // 8. M. -> MAHENDARAN
     const expandStart = nameStartTime + CHARAN_DURATION + 0.32;
 
     timeline.to(
@@ -544,12 +537,7 @@ export default function Intro({ onComplete }: IntroProps) {
       expandStart + 0.04,
     );
 
-    /*
-     * ------------------------------------------------------------
-     * 9. MAHENDARAN -> M.
-     * ------------------------------------------------------------
-     */
-
+    // 9. MAHENDARAN -> M.
     timeline.addLabel("snap", "+=0.35");
 
     timeline.to(
@@ -598,16 +586,19 @@ export default function Intro({ onComplete }: IntroProps) {
 
     /*
      * ------------------------------------------------------------
-     * 10. SEAMLESS HERO INTEGRATION
-     *
-     * The real Hero is still hidden underneath at this point.
-     * onComplete() starts its existing 700ms transition.
-     * The Intro remains mounted during that transition.
-     * Only after the transition has completed is the Intro removed.
+     * SHARED REVEAL POINT
      * ------------------------------------------------------------
      */
 
-    const revealStart = `snap+=${SNAP_BACK_DURATION + 0.04}`;
+    timeline.addLabel("identityEnd", `snap+=${SNAP_BACK_DURATION}`);
+
+    timeline.addLabel("revealStart", "identityEnd+=0.04");
+
+    /*
+     * ------------------------------------------------------------
+     * 10. SEAMLESS HERO INTEGRATION
+     * ------------------------------------------------------------
+     */
 
     timeline.to(
       [blueBackground, blueReveal],
@@ -616,7 +607,7 @@ export default function Intro({ onComplete }: IntroProps) {
         duration: 0.42,
         ease: "power2.inOut",
       },
-      revealStart,
+      "revealStart",
     );
 
     timeline.to(
@@ -627,7 +618,7 @@ export default function Intro({ onComplete }: IntroProps) {
         duration: 0.42,
         ease: "power2.out",
       },
-      revealStart,
+      "revealStart",
     );
 
     timeline.to(
@@ -639,7 +630,7 @@ export default function Intro({ onComplete }: IntroProps) {
         duration: 0.45,
         ease: "power2.out",
       },
-      revealStart,
+      "revealStart",
     );
 
     timeline.call(
@@ -664,7 +655,7 @@ export default function Intro({ onComplete }: IntroProps) {
         }, HERO_HANDOFF_DELAY);
       },
       undefined,
-      `revealStart+=0.42`,
+      "revealStart+=0.42",
     );
 
     timeline.play();
@@ -678,6 +669,18 @@ export default function Intro({ onComplete }: IntroProps) {
 
   useEffect(() => {
     if (typeof window === "undefined") {
+      return;
+    }
+
+    // Tablets: skip the entire Intro, in both portrait and landscape.
+    // The actual Hero is displayed immediately without the loader
+    // or any of the Intro's GSAP animations.
+    const isTablet = window.matchMedia(
+      "(min-width: 768px) and (pointer: coarse)",
+    ).matches;
+
+    if (isTablet) {
+      finishIntro();
       return;
     }
 
@@ -800,7 +803,7 @@ export default function Intro({ onComplete }: IntroProps) {
 
           {/* Main hero composition */}
           <div className="flex flex-1 items-start pt-[clamp(45px,7vh,80px)] pb-12 md:items-start">
-            <div className="grid w-full items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(520px,1.05fr)] md:gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(600px,1.05fr)] lg:gap-16">
+            <div className="grid w-full items-start gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(600px,1.05fr)] xl:gap-16">
               {/* Identity */}
               <div className="relative z-10 min-w-0 pt-[clamp(40px,7vh,70px)] md:pt-[clamp(70px,11vh,130px)]">
                 <p
@@ -810,7 +813,7 @@ export default function Intro({ onComplete }: IntroProps) {
                   Software Developer
                 </p>
 
-                <h1 className="display-xl relative z-10 max-w-[900px]">
+                <h1 className="display-xl intro-transition-title phone-name-shift relative z-10 w-full max-w-[900px]">
                   <span
                     ref={charanRef}
                     className="relative block whitespace-nowrap"
