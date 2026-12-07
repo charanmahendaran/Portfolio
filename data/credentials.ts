@@ -19,6 +19,7 @@ export const credentials: Credential[] = [
     title: "Web Design Course For Beginner to Advanced",
     issuer: "Udemy",
     skills: ["Web Design", "HTML", "CSS", "UI"],
+    certificateUrl: "/images/certificates/UC-623370af-218b-4df7-ba5f-4fe1dfed6ce2.pdf",
   },
   {
     year: "2025",
