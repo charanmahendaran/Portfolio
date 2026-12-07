@@ -2157,3 +2157,14 @@ section[id] {
     transition: none !important;
   }
 }
+
+
+/* Keep the two contact action stacks side by side on compact layouts.
+   The existing portrait contact rule intentionally stacks the outer
+   inquiry/connect columns, but must not collapse this inner action grid. */
+@media (max-width: 1023px) {
+  #contact .contact-curtain .contact-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
