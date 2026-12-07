@@ -169,10 +169,7 @@ export default function ScrollProgressTop() {
         "backdrop-blur-[2px]",
         "transition-[width,height,opacity,transform,color] duration-300 ease-out",
         "md:bottom-8 md:right-8",
-        "[@media(hover:hover)_and_(pointer:fine)]:h-7",
-        "[@media(hover:hover)_and_(pointer:fine)]:w-7",
-        "[@media(hover:hover)_and_(pointer:fine)]:md:group-hover:h-9",
-        "[@media(hover:hover)_and_(pointer:fine)]:md:group-hover:w-9",
+        "scroll-progress-top",
         visible ? "opacity-100" : "pointer-events-none opacity-0",
       ].join(" ")}
       style={
