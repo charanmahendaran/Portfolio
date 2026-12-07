@@ -9,7 +9,7 @@ export default function Credentials() {
           <div className="min-w-0">
             <span className="eyebrow">06 / Credentials</span>
 
-            <h2 className="work-title mt-[clamp(40px,6vh,80px)] whitespace-nowrap">
+            <h2 className="work-title mt-[clamp(40px,6vh,80px)] max-w-[900px] whitespace-normal">
               Learning in public.
             </h2>
           </div>
@@ -27,11 +27,17 @@ export default function Credentials() {
               key={`${credential.year}-${credential.title}`}
               className="group border-b border-white/10 py-8 transition-colors duration-300 md:py-10 lg:py-11"
             >
-              <button
-                type="button"
-                className="block w-full text-left"
-                aria-label={`View ${credential.title}`}
-              >
+              {credential.certificateUrl ? (
+                <a
+                  href={credential.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-left focus-visible:outline-offset-4"
+                  aria-label={`Open certificate for ${credential.title} in a new tab`}
+                >
+              ) : (
+                <div className="block w-full text-left">
+              )}
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
                   {/* Year */}
                   <div className="shrink-0 lg:w-[90px]">
@@ -70,7 +76,7 @@ export default function Credentials() {
                     </span>
                   </div>
                 </div>
-              </button>
+              {credential.certificateUrl ? </a> : </div>}
             </article>
           ))}
         </div>
