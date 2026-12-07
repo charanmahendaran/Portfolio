@@ -10,109 +10,61 @@ export default function Contact() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [copied, setCopied] = useState(false);
 
-  /*
-   * ------------------------------------------------------------
-   * Contact curtain behavior
-   * ------------------------------------------------------------
-   *
-   * Desktop / landscape:
-   * cinematic scroll reveal.
-   *
-   * Mobile / portrait tablet:
-   * contact curtain is visible immediately.
-   */
-
   useEffect(() => {
     const section = sectionRef.current;
-
     if (!section) return;
 
-    const isPortraitContactLayout = () => {
-      return (
-        window.matchMedia("(orientation: portrait)").matches &&
-        window.innerWidth <= 1023
-      );
-    };
+    const isPortraitContactLayout = () =>
+      window.matchMedia("(orientation: portrait)").matches &&
+      window.innerWidth <= 1023;
 
     let frame = 0;
 
     const updateProgress = () => {
-      /*
-       * Mobile + portrait tablet:
-       * keep the contact curtain completely open.
-       */
       if (isPortraitContactLayout()) {
         section.style.setProperty("--contact-progress", "1");
         frame = 0;
         return;
       }
 
-      /*
-       * Desktop / landscape behavior.
-       */
       const rect = section.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
-
       const scrollDistance = Math.max(section.offsetHeight - viewportHeight, 1);
-
       const rawProgress = Math.min(Math.max(-rect.top / scrollDistance, 0), 1);
-
       const start = 0.3;
-
       const revealProgress = Math.min(
         Math.max((rawProgress - start) / (1 - start), 0),
         1,
       );
-
       const easedProgress = 1 - Math.pow(1 - revealProgress, 3);
 
       section.style.setProperty("--contact-progress", easedProgress.toString());
-
       frame = 0;
     };
 
     const requestUpdate = () => {
       if (frame) return;
-
       frame = window.requestAnimationFrame(updateProgress);
     };
 
     updateProgress();
-
-    window.addEventListener("scroll", requestUpdate, {
-      passive: true,
-    });
-
+    window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
-
     window.addEventListener("orientationchange", requestUpdate);
 
     return () => {
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
       window.removeEventListener("orientationchange", requestUpdate);
-
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-      }
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
-
-  /*
-   * ------------------------------------------------------------
-   * Copy email
-   * ------------------------------------------------------------
-   */
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
-
       setCopied(true);
-
-      window.setTimeout(() => {
-        setCopied(false);
-      }, 1800);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
     }
@@ -123,30 +75,18 @@ export default function Contact() {
       id="contact"
       ref={sectionRef}
       className="relative min-h-[135svh] overflow-clip bg-[#0a0a0a]"
-      style={
-        {
-          "--contact-progress": 0,
-        } as React.CSSProperties
-      }
+      style={{ "--contact-progress": 0 } as React.CSSProperties}
     >
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-        {/* =====================================================
-            UNDERLYING CONTACT STATEMENT
-            ===================================================== */}
-
         <div className="absolute inset-0 z-0 bg-[#0a0a0a]">
           <div className="container-main flex h-full flex-col pt-[64px]">
             <div className="flex flex-1 flex-col pt-[clamp(50px,7vh,110px)]">
               <span className="eyebrow">08 / Contact</span>
-
               <h2 className="mt-8 max-w-6xl text-[clamp(3.5rem,9vw,9rem)] font-medium leading-[0.85] tracking-[-0.07em]">
                 LET&apos;S BUILD
                 <br />
-                <span className="text-white/25">
-                  SOMETHING WORTH REMEMBERING.
-                </span>
+                <span className="text-white/25">SOMETHING WORTH REMEMBERING.</span>
               </h2>
-
               <p className="mt-7 max-w-xl text-base leading-7 text-white/40 md:mt-10 md:text-lg md:leading-8">
                 Have an idea, a problem worth solving, or something interesting
                 you want to build?
@@ -155,10 +95,6 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* =====================================================
-            MONOLITH CURTAIN
-            ===================================================== */}
-
         <div
           className="contact-curtain absolute inset-x-0 bottom-0 z-10 flex h-[68svh] max-h-[620px] min-h-[460px] flex-col overflow-hidden border-t border-white/10 bg-[#0a0a0a]/96 shadow-[0_-30px_80px_rgba(0,0,0,0.35)] backdrop-blur-xl will-change-transform"
           style={{
@@ -166,19 +102,12 @@ export default function Contact() {
           }}
         >
           <div className="container-main flex min-h-0 flex-1 flex-col">
-            {/* =================================================
-                CONTACT CONTENT
-                ================================================= */}
-
             <div className="flex min-h-0 flex-1 items-center py-7 md:py-12">
               <div className="grid w-full gap-9 lg:grid-cols-2 lg:gap-20">
-                {/* DIRECT INQUIRIES */}
-
                 <div className="flex flex-col justify-center">
                   <span className="text-[9px] uppercase tracking-[0.18em] text-white/30">
                     Direct inquiries
                   </span>
-
                   <button
                     type="button"
                     onClick={copyEmail}
@@ -188,11 +117,9 @@ export default function Contact() {
                     <span className="text-[clamp(1.35rem,2.7vw,2.6rem)] font-medium leading-none tracking-[-0.045em] text-white/75 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white">
                       {email}
                     </span>
-
                     <span className="ml-2 text-sm text-white/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white">
                       {copied ? "✓" : "↗"}
                     </span>
-
                     <span
                       className={`ml-2 whitespace-nowrap text-[9px] uppercase tracking-[0.15em] transition-all duration-300 ${
                         copied
@@ -204,29 +131,36 @@ export default function Contact() {
                       Copied
                     </span>
                   </button>
-
                   <p className="mt-4 text-[9px] uppercase tracking-[0.17em] text-white/25">
                     Available for full-time roles
                   </p>
                 </div>
 
-                {/* CONNECT + RESUME */}
-
                 <div className="flex flex-col justify-center lg:items-end">
                   <span className="text-[9px] uppercase tracking-[0.18em] text-white/30">
                     Connect &amp; resume
                   </span>
-
-                  <div className="contact-actions mt-5 grid w-full grid-cols-4 gap-2">
-                    <a href="https://github.com/charanmahendaran" target="_blank" rel="noreferrer" className="action-button">GitHub <span aria-hidden="true">↗</span></a>
-                    <a href="https://www.linkedin.com/in/charanmahendaran/" target="_blank" rel="noreferrer" className="action-button">LinkedIn <span aria-hidden="true">↗</span></a>
-                    <a href="/resume/Charan-Mahendaran-Resume.pdf" target="_blank" rel="noreferrer" className="action-button">Resume <span aria-hidden="true">↗</span></a>
-                    <a href="/resume/Charan-Mahendaran-Resume.pdf" download className="action-button">Download <span aria-hidden="true">↓</span></a>
+                  <div className="contact-actions mt-5 grid w-full grid-cols-2 gap-2">
+                    <div className="flex min-w-0 flex-col gap-2">
+                      <a href="https://github.com/charanmahendaran" target="_blank" rel="noreferrer" className="action-button">
+                        GitHub <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="https://www.linkedin.com/in/charanmahendaran/" target="_blank" rel="noreferrer" className="action-button">
+                        LinkedIn <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
+                    <div className="flex min-w-0 flex-col gap-2">
+                      <a href="/resume/Charan-Mahendaran-Resume.pdf" target="_blank" rel="noreferrer" className="action-button">
+                        Resume <span aria-hidden="true">↗</span>
+                      </a>
+                      <a href="/resume/Charan-Mahendaran-Resume.pdf" download className="action-button">
+                        Download <span aria-hidden="true">↓</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-
             <Footer />
           </div>
         </div>
