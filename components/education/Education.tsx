@@ -114,22 +114,20 @@ export default function Education() {
                 {school.institution}
               </h3>
 
-              {/* Qualification + Result */}
-              <div className="mt-5 flex items-baseline gap-6">
-                <span className="shrink-0 text-xs uppercase tracking-[0.12em] text-white/40">
-                  {school.degree}
-                </span>
+              <p className="mt-4 text-xs uppercase leading-5 tracking-[0.12em] text-white/40 md:text-sm">
+                {school.degree}
+              </p>
+            </div>
 
-                <div className="flex items-baseline gap-3">
-                  <span className="text-[9px] uppercase tracking-[0.15em] text-white/25">
-                    Result
-                  </span>
+            {/* Result */}
+            <div className="mt-12">
+              <span className="text-[9px] uppercase tracking-[0.15em] text-white/25">
+                Result
+              </span>
 
-                  <span className="text-2xl font-medium tracking-[-0.04em] text-white md:text-3xl lg:text-4xl">
-                    {school.score}
-                  </span>
-                </div>
-              </div>
+              <p className="mt-1 text-2xl font-medium tracking-[-0.04em] text-white md:text-3xl">
+                {school.score}
+              </p>
             </div>
           </article>
         </div>
