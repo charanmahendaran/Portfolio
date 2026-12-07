@@ -842,7 +842,7 @@ export default function Intro({ onComplete }: IntroProps) {
 
                     <span
                       ref={mahendaranRef}
-                      className="inline whitespace-nowrap"
+                      className="inline whitespace-nowrap phone-suffix-small"
                     >
                       {"AHENDARAN".split("").map((letter, index) => (
                         <span
