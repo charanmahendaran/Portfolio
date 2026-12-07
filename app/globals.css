@@ -1516,24 +1516,12 @@ section[id] {
 
 
 /* =========================================================
-   SCROLL-TO-TOP — TOUCH TARGET AND DESKTOP HOVER
+   SCROLL-TO-TOP — CONSISTENT SIZE ON ALL INPUT TYPES
    ========================================================= */
 
 .scroll-progress-top {
+  width: 44px;
+  height: 44px;
   min-width: 44px;
   min-height: 44px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .scroll-progress-top {
-    width: 28px;
-    height: 28px;
-    min-width: 28px;
-    min-height: 28px;
-  }
-
-  .scroll-progress-top:hover {
-    width: 36px;
-    height: 36px;
-  }
 }
