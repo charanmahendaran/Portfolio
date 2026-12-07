@@ -1,4 +1,75 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 export default function Hero() {
+  const visualRef = useRef<HTMLDivElement | null>(null);
+  const revealRef = useRef<HTMLImageElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+
+  const pointerRef = useRef({
+    x: 50,
+    y: 50,
+    active: false,
+  });
+
+  useEffect(() => {
+    const visual = visualRef.current;
+    const reveal = revealRef.current;
+
+    if (!visual || !reveal) return;
+
+    const desktopHover = window.matchMedia(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine)",
+    );
+
+    if (!desktopHover.matches) return;
+
+    const updateMask = () => {
+      rafRef.current = null;
+
+      const { x, y, active } = pointerRef.current;
+
+      reveal.style.setProperty("--reveal-x", `${x}%`);
+      reveal.style.setProperty("--reveal-y", `${y}%`);
+      reveal.style.setProperty("--reveal-opacity", active ? "1" : "0");
+    };
+
+    const handlePointerMove = (event: PointerEvent) => {
+      const rect = visual.getBoundingClientRect();
+
+      pointerRef.current.x = ((event.clientX - rect.left) / rect.width) * 100;
+
+      pointerRef.current.y = ((event.clientY - rect.top) / rect.height) * 100;
+
+      pointerRef.current.active = true;
+
+      if (rafRef.current === null) {
+        rafRef.current = requestAnimationFrame(updateMask);
+      }
+    };
+
+    const handlePointerLeave = () => {
+      pointerRef.current.active = false;
+
+      if (rafRef.current === null) {
+        rafRef.current = requestAnimationFrame(updateMask);
+      }
+    };
+
+    visual.addEventListener("pointermove", handlePointerMove);
+    visual.addEventListener("pointerleave", handlePointerLeave);
+
+    return () => {
+      visual.removeEventListener("pointermove", handlePointerMove);
+      visual.removeEventListener("pointerleave", handlePointerLeave);
+
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, []);
+
   return (
     <section
       id="top"
@@ -43,18 +114,38 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Visual */}
+            {/* Borderless, background-blended image */}
             <div className="relative z-0 mt-0 flex w-full justify-start md:-mt-[clamp(0px,2vh,100px)] md:justify-end">
-              <div className="relative aspect-[9/7] w-full max-w-[760px] overflow-hidden border border-white/10">
-                <img
-                  src="/images/profile/charan-profile.webp"
-                  alt="Charan M."
-                  width="760"
-                  height="593"
-                  decoding="async"
-                  fetchPriority="high"
-                  className="h-full w-full object-contain object-center"
-                />
+              <div className="hero-image-fade relative w-full max-w-[760px]">
+                <div
+                  ref={visualRef}
+                  className="hero-image-reveal relative aspect-[1168/912] w-full overflow-hidden"
+                >
+                  {/* Base image: desktop/laptop only */}
+                  <img
+                    src="/images/profile/charan-profile.webp"
+                    alt="Charan M."
+                    width="1168"
+                    height="912"
+                    decoding="async"
+                    fetchPriority="high"
+                    draggable={false}
+                    className="hero-base-image absolute inset-0 h-full w-full select-none object-contain object-center"
+                  />
+
+                  {/* Reveal image: always visible on phones/tablets */}
+                  <img
+                    ref={revealRef}
+                    src="/images/profile/charan-profile-reveal.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width="1168"
+                    height="912"
+                    decoding="async"
+                    draggable={false}
+                    className="hero-image-reveal-layer absolute inset-0 h-full w-full select-none object-contain object-center"
+                  />
+                </div>
               </div>
             </div>
           </div>

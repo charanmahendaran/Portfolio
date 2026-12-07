@@ -875,7 +875,7 @@ export default function Intro({ onComplete }: IntroProps) {
                 ref={profileVisualRef}
                 className="relative z-0 mt-0 flex w-full justify-start md:-mt-[clamp(0px,2vh,100px)] md:justify-end"
               >
-                <div className="relative aspect-[9/7] w-full max-w-[760px] overflow-hidden border border-white/10">
+                <div className="relative aspect-[9/7] w-full max-w-[760px] overflow-hidden">
                   <img
                     src="/images/profile/charan-profile.webp"
                     alt="Charan M."

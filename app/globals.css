@@ -1387,3 +1387,113 @@ section[id] {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   DESKTOP HERO IMAGE CURSOR REVEAL
+   ========================================================= */
+
+.hero-image-reveal {
+  --reveal-x: 50%;
+  --reveal-y: 50%;
+  --reveal-opacity: 0;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.hero-image-reveal-layer {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  pointer-events: none;
+  opacity: var(--reveal-opacity, 0);
+
+  -webkit-mask-image: radial-gradient(
+    circle 145px at var(--reveal-x) var(--reveal-y),
+    #000 0%,
+    #000 48%,
+    rgba(0, 0, 0, 0.85) 62%,
+    rgba(0, 0, 0, 0.45) 78%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    circle 145px at var(--reveal-x) var(--reveal-y),
+    #000 0%,
+    #000 48%,
+    rgba(0, 0, 0, 0.85) 62%,
+    rgba(0, 0, 0, 0.45) 78%,
+    transparent 100%
+  );
+
+  transition: opacity 180ms ease-out;
+  will-change: opacity, mask-image;
+}
+
+/* Desktop and laptop only */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .hero-image-reveal-layer {
+    opacity: var(--reveal-opacity, 0);
+  }
+}
+
+/* Touch devices and smaller screens: no hover reveal */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  .hero-image-reveal-layer {
+    display: none !important;
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-reveal-layer {
+    transition: none;
+  }
+}
+
+.hero-image-fade {
+  -webkit-mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 5%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.15) 95%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 5%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.15) 95%,
+      transparent 100%
+    );
+
+  -webkit-mask-composite: source-in;
+
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 5%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.15) 95%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.15) 5%,
+      #000 18%,
+      #000 82%,
+      rgba(0, 0, 0, 0.15) 95%,
+      transparent 100%
+    );
+
+  mask-composite: intersect;
+}
