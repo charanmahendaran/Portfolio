@@ -11,7 +11,7 @@ export default function Education() {
           <div>
             <span className="eyebrow">05 / Education</span>
 
-            <h2 className="work-title mt-[clamp(40px,6vh,80px)] whitespace-nowrap text-[clamp(3.25rem,8vw,8rem)]">
+            <h2 className="work-title mt-[clamp(40px,6vh,80px)] max-w-[900px] whitespace-normal text-[clamp(3rem,8vw,8rem)]">
               Where I&apos;ve studied.
             </h2>
           </div>
@@ -22,7 +22,7 @@ export default function Education() {
         </div>
 
         {/* Bento grid */}
-        <div className="mt-[clamp(70px,10vh,140px)] grid gap-3 md:grid-cols-12">
+        <div className="education-bento mt-[clamp(70px,10vh,140px)] grid gap-3 md:grid-cols-12">
           {/* B.E. */}
           <article className="border border-white/10 p-6 md:col-span-7 md:min-h-[420px] md:p-7 lg:p-8">
             {/* Category + Year */}
@@ -114,22 +114,20 @@ export default function Education() {
                 {school.institution}
               </h3>
 
-              {/* Qualification + Result */}
-              <div className="mt-5 flex items-baseline gap-6">
-                <span className="shrink-0 text-xs uppercase tracking-[0.12em] text-white/40">
-                  {school.degree}
-                </span>
+              <p className="mt-4 text-xs uppercase leading-5 tracking-[0.12em] text-white/40 md:text-sm">
+                {school.degree}
+              </p>
+            </div>
 
-                <div className="flex items-baseline gap-3">
-                  <span className="text-[9px] uppercase tracking-[0.15em] text-white/25">
-                    Result
-                  </span>
+            {/* Result */}
+            <div className="mt-12">
+              <span className="text-[9px] uppercase tracking-[0.15em] text-white/25">
+                Result
+              </span>
 
-                  <span className="text-2xl font-medium tracking-[-0.04em] text-white md:text-3xl lg:text-4xl">
-                    {school.score}
-                  </span>
-                </div>
-              </div>
+              <p className="mt-1 text-2xl font-medium tracking-[-0.04em] text-white md:text-3xl">
+                {school.score}
+              </p>
             </div>
           </article>
         </div>
