@@ -50,8 +50,11 @@ export default function ScrollProgressTop() {
     const finePointer = window.matchMedia(
       "(hover: hover) and (pointer: fine)",
     );
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
 
-    if (!button || !finePointer.matches) return;
+    if (!button || !finePointer.matches || reducedMotion.matches) return;
 
     const applyPosition = () => {
       button.style.setProperty("--magnetic-x", `${magneticX.current}px`);
