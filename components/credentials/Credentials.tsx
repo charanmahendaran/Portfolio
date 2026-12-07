@@ -22,22 +22,29 @@ export default function Credentials() {
 
         {/* Credential archive */}
         <div className="mt-[clamp(70px,10vh,140px)] border-t border-white/10">
-          {credentials.map((credential) => (
+          {credentials.map((credential) => {
+            const CredentialLink = credential.certificateUrl ? "a" : "div";
+
+            return (
             <article
               key={`${credential.year}-${credential.title}`}
               className="group border-b border-white/10 py-8 transition-colors duration-300 md:py-10 lg:py-11"
             >
-              {credential.certificateUrl ? (
-                <a
-                  href={credential.certificateUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full text-left focus-visible:outline-offset-4"
-                  aria-label={`Open certificate for ${credential.title} in a new tab`}
-                >
-              ) : (
-                <div className="block w-full text-left">
-              )}
+              <CredentialLink
+                {...(credential.certificateUrl
+                  ? {
+                      href: credential.certificateUrl,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    }
+                  : {})}
+                className="block w-full text-left focus-visible:outline-offset-4"
+                aria-label={
+                  credential.certificateUrl
+                    ? `Open certificate for ${credential.title} in a new tab`
+                    : undefined
+                }
+              >
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
                   {/* Year */}
                   <div className="shrink-0 lg:w-[90px]">
@@ -69,16 +76,19 @@ export default function Credentials() {
                     ))}
                   </div>
 
-                  {/* Arrow */}
-                  <div className="hidden shrink-0 lg:block">
-                    <span className="inline-flex h-9 w-9 items-center justify-center border border-white/10 text-sm text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-white/30 group-hover:text-white">
-                      ↗
-                    </span>
-                  </div>
+                  {/* Arrow — only show when a certificate is available */}
+                  {credential.certificateUrl ? (
+                    <div className="hidden shrink-0 lg:block">
+                      <span className="inline-flex h-9 w-9 items-center justify-center border border-white/10 text-sm text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:border-white/30 group-hover:text-white">
+                        ↗
+                      </span>
+                    </div>
+                  ) : null}
                 </div>
-              {credential.certificateUrl ? </a> : </div>}
+              </CredentialLink>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
