@@ -1,6 +1,82 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { experience } from "@/data/experience";
 
 export default function Experience() {
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const markerRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const [progressHeight, setProgressHeight] = useState(0);
+  const [activeMarkers, setActiveMarkers] = useState(0);
+
+  useEffect(() => {
+    let frameId = 0;
+
+    const updateProgress = () => {
+      const rail = railRef.current;
+      const finalMarker = markerRefs.current[experience.length - 1];
+
+      if (!rail || !finalMarker) return;
+
+      const railRect = rail.getBoundingClientRect();
+      const finalRect = finalMarker.getBoundingClientRect();
+
+      // Stop the white line at the centre of the final entry's dot.
+      const stopPosition = finalRect.top + finalRect.height / 2 - railRect.top;
+
+      // The progress line follows a point 72% down the viewport.
+      const scrollPosition = window.innerHeight * 0.72 - railRect.top;
+
+      const height = Math.min(Math.max(scrollPosition, 0), stopPosition);
+
+      setProgressHeight(height);
+
+      // Activate each dot only after the white line reaches it.
+      let reachedMarkers = 0;
+
+      markerRefs.current.forEach((marker) => {
+        if (!marker) return;
+
+        const markerRect = marker.getBoundingClientRect();
+        const markerPosition =
+          markerRect.top + markerRect.height / 2 - railRect.top;
+
+        if (height >= markerPosition) {
+          reachedMarkers += 1;
+        }
+      });
+
+      setActiveMarkers(reachedMarkers);
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId) return;
+
+      frameId = window.requestAnimationFrame(() => {
+        updateProgress();
+        frameId = 0;
+      });
+    };
+
+    updateProgress();
+
+    window.addEventListener("scroll", scheduleUpdate, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
+  }, []);
+
   return (
     <section id="experience" className="section min-h-[100svh]">
       <div className="container-main">
@@ -11,29 +87,45 @@ export default function Experience() {
         </h2>
 
         <div className="relative mt-16 border-t border-white/10 md:mt-24">
-          {/* Continuous timeline rail */}
-          <div className="absolute bottom-0 left-[8px] top-0 w-px bg-white/10 md:left-[188px]" />
+          {/* Existing grey timeline rail */}
+          <div
+            ref={railRef}
+            className="experience-rail absolute bottom-0 left-[8px] top-0 w-px bg-white/10 md:left-[188px]"
+          />
+
+          {/* Scroll-driven white progress */}
+          <div
+            className="experience-progress absolute left-[8px] top-0 z-[1] w-px bg-white md:left-[188px]"
+            style={{ height: `${progressHeight}px` }}
+            aria-hidden="true"
+          />
 
           {experience.map((item, index) => {
             const isCurrent = index === 1;
+            const isActive = index < activeMarkers;
 
             return (
               <article
                 key={`${item.company}-${item.role}`}
-                className="relative grid gap-8 py-[clamp(50px,6vw,90px)] md:grid-cols-[180px_1fr]"
+                className="experience-entry relative grid gap-8 py-[clamp(50px,6vw,90px)] md:grid-cols-[180px_1fr]"
               >
                 {/* Timeline marker */}
-                <div className="absolute left-[8px] top-[clamp(50px,6vw,90px)] -translate-x-1/2 md:left-[188px]">
+                <div
+                  ref={(node) => {
+                    markerRefs.current[index] = node;
+                  }}
+                  className="absolute left-[8px] top-[clamp(50px,6vw,90px)] z-10 -translate-x-1/2 md:left-[188px]"
+                >
                   <span
-                    className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                      isCurrent
-                        ? "border-white/80 bg-[#0a0a0a]"
+                    className={`flex h-4 w-4 items-center justify-center rounded-full border transition-colors duration-300 ${
+                      isActive
+                        ? "border-white bg-[#0a0a0a]"
                         : "border-white/20 bg-[#0a0a0a]"
                     }`}
                   >
                     <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        isCurrent ? "bg-white" : "bg-white/20"
+                      className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                        isActive ? "bg-white" : "bg-white/20"
                       }`}
                     />
                   </span>

@@ -1,61 +1,50 @@
 export default function About() {
   return (
-    <section id="about" className="section min-h-[100svh]">
-      <div className="container-main flex min-h-[calc(100svh-200px)] flex-col">
+    <section id="about" className="section about-section">
+      <div className="container-main about-container">
         <span className="eyebrow">07 / About</span>
 
-        <div className="flex flex-1 items-center max-sm:items-start max-sm:pt-16">
-          <div className="grid w-full gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-            {/* LEFT */}
+        <div className="about-layout">
+          {/* LEFT — INTRODUCTION */}
+          <div className="about-title-block">
+            <span className="about-kicker">Built to engineer</span>
 
-            <div>
-              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-white/40">
-                Built to engineer
-              </span>
+            <h2 className="work-title about-title">
+              Curious
+              <br />
+              by default.
+            </h2>
+          </div>
 
-              <h2 className="work-title mt-6 max-w-[700px]">
-                Curious
-                <br />
-                by default.
-              </h2>
-            </div>
+          {/* RIGHT — DESCRIPTION */}
+          <div className="about-copy">
+            <p className="about-lead">
+              From <span>hardware-level systems</span> to interactive digital
+              experiences, I build across the layers — with my focus now firmly
+              on <span>software development</span>, from full-stack Java
+              applications to <span>AI-driven automation</span>.
+            </p>
 
-            {/* RIGHT */}
-
-            <div className="about-copy min-w-0 max-w-4xl">
-              <p className="text-xl font-medium leading-[1.25] tracking-[-0.035em] text-white/75 md:text-2xl lg:text-3xl">
-                From <span className="text-white">hardware-level systems</span>{" "}
-                to interactive digital experiences, I build across the layers —
-                with my focus now firmly on{" "}
-                <span className="text-white">software development</span>, from
-                full-stack Java applications to{" "}
-                <span className="text-white">AI-driven automation</span>.
+            <div className="about-details">
+              <p>
+                My foundation in{" "}
+                <span>Electronics and Communication Engineering</span> shaped
+                the way I understand technology — how systems connect,
+                communicate and work together.
               </p>
 
-              <div className="mt-8 max-w-3xl space-y-6">
-                <p className="body-text">
-                  My foundation in{" "}
-                  <span className="text-white/75">
-                    Electronics and Communication Engineering
-                  </span>{" "}
-                  shaped the way I understand technology — how systems connect,
-                  communicate and work together.
-                </p>
+              <p>
+                That foundation led me deeper into{" "}
+                <span>software development</span>, where I&apos;m building with
+                Java, React and modern web technologies while exploring AI and
+                intelligent automation.
+              </p>
 
-                <p className="body-text">
-                  That foundation led me deeper into{" "}
-                  <span className="text-white/75">software development</span>,
-                  where I&apos;m building with Java, React and modern web
-                  technologies while exploring AI and intelligent automation.
-                </p>
-
-                <p className="body-text">
-                  I&apos;m interested in the space between disciplines —
-                  bringing the systems thinking I developed through engineering
-                  into software that is useful, interactive and thoughtfully
-                  built.
-                </p>
-              </div>
+              <p>
+                I&apos;m interested in the space between disciplines — bringing
+                the systems thinking I developed through engineering into
+                software that is useful, interactive and thoughtfully built.
+              </p>
             </div>
           </div>
         </div>
