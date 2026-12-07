@@ -1513,3 +1513,27 @@ section[id] {
     grid-column: 1 / -1;
   }
 }
+
+
+/* =========================================================
+   SCROLL-TO-TOP — TOUCH TARGET AND DESKTOP HOVER
+   ========================================================= */
+
+.scroll-progress-top {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-progress-top {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+  }
+
+  .scroll-progress-top:hover {
+    width: 36px;
+    height: 36px;
+  }
+}
