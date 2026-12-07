@@ -217,49 +217,11 @@ export default function Contact() {
                     Connect &amp; resume
                   </span>
 
-                  <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3 lg:justify-end">
-                    <a
-                      href="https://github.com/charanmahendaran"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] text-white/55 transition-colors duration-300 hover:text-white"
-                    >
-                      GitHub
-                      <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                        ↗
-                      </span>
-                    </a>
-
-                    <a
-                      href="https://www.linkedin.com/in/charanmahendaran/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] text-white/55 transition-colors duration-300 hover:text-white"
-                    >
-                      LinkedIn
-                      <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                        ↗
-                      </span>
-                    </a>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-2.5 lg:justify-end">
-                    <a
-                      href="/resume/Charan-Mahendaran-Resume.pdf"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="border border-white/20 px-5 py-3 text-[8px] uppercase tracking-[0.16em] text-white/60 transition-all duration-300 hover:border-white/50 hover:text-white"
-                    >
-                      View Resume ↗
-                    </a>
-
-                    <a
-                      href="/resume/Charan-Mahendaran-Resume.pdf"
-                      download
-                      className="border border-white/10 px-5 py-3 text-[8px] uppercase tracking-[0.16em] text-white/40 transition-all duration-300 hover:border-white/35 hover:text-white"
-                    >
-                      Download ↓
-                    </a>
+                  <div className="contact-actions mt-5 grid w-full grid-cols-4 gap-2">
+                    <a href="https://github.com/charanmahendaran" target="_blank" rel="noreferrer" className="action-button">GitHub <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.linkedin.com/in/charanmahendaran/" target="_blank" rel="noreferrer" className="action-button">LinkedIn <span aria-hidden="true">↗</span></a>
+                    <a href="/resume/Charan-Mahendaran-Resume.pdf" target="_blank" rel="noreferrer" className="action-button">Resume <span aria-hidden="true">↗</span></a>
+                    <a href="/resume/Charan-Mahendaran-Resume.pdf" download className="action-button">Download <span aria-hidden="true">↓</span></a>
                   </div>
                 </div>
               </div>
