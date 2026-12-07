@@ -11,7 +11,7 @@ export default function Education() {
           <div>
             <span className="eyebrow">05 / Education</span>
 
-            <h2 className="work-title mt-[clamp(40px,6vh,80px)] whitespace-nowrap text-[clamp(3.25rem,8vw,8rem)]">
+            <h2 className="work-title mt-[clamp(40px,6vh,80px)] max-w-[900px] whitespace-normal text-[clamp(3rem,8vw,8rem)]">
               Where I&apos;ve studied.
             </h2>
           </div>
@@ -22,7 +22,7 @@ export default function Education() {
         </div>
 
         {/* Bento grid */}
-        <div className="mt-[clamp(70px,10vh,140px)] grid gap-3 md:grid-cols-12">
+        <div className="education-bento mt-[clamp(70px,10vh,140px)] grid gap-3 md:grid-cols-12">
           {/* B.E. */}
           <article className="border border-white/10 p-6 md:col-span-7 md:min-h-[420px] md:p-7 lg:p-8">
             {/* Category + Year */}
